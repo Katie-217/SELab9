@@ -1,0 +1,966 @@
+
+LAB 9 - SOFTWARE TESTING
+DETAILED HOMEWORK REQUIREMENTS SUMMARY
+==============================================================
+
+SOURCE DOCUMENT
+---------------
+Document: SELab9_2025_SW_Testing.pdf
+Course: Software Engineering Lab 9
+Topic: Software Testing
+Lecturer: Ky-Trung Pham
+Edition: April 2025
+
+==============================================================
+OVERALL GOAL OF THE LAB
+==============================================================
+
+Students must learn and demonstrate:
+1. Unit Testing concepts
+2. Equivalence Partitioning (EP)
+3. Boundary Value Analysis (BVA)
+4. Creating .NET Core projects and Test projects
+5. Writing automated Unit Tests
+6. Data-driven testing using CSV files
+7. Selenium Automation Testing
+8. Login automation with Selenium WebDriver
+9. Test reporting using Allure
+10. Using Visual Studio Test Explorer
+
+==============================================================
+IMPORTANT TECHNOLOGIES / TOOLS REQUIRED
+==============================================================
+
+Required software:
+- Visual Studio
+- .NET Core SDK
+- Chrome Browser
+- Selenium WebDriver
+- CsvHelper
+- NUnit / xUnit / MSTest
+- NUnit3TestAdapter
+- Microsoft.NET.Test.Sdk
+- Allure CLI (optional for reports)
+
+Required NuGet packages:
+- Selenium.WebDriver
+- Selenium.WebDriver.ChromeDriver
+- CsvHelper
+- NUnit
+- NUnit3TestAdapter
+- Microsoft.NET.Test.Sdk
+
+==============================================================
+PART 1 - UNIT TESTING WITH C# .NET CORE
+==============================================================
+
+MAIN LEARNING OBJECTIVES
+------------------------
+Students must understand:
+- What Unit Testing is
+- Why Unit Testing is important
+- How to create automated tests
+- How to validate logic using EP and BVA
+- How to use test frameworks
+
+==============================================================
+IMPORTANT THEORY CONCEPTS
+==============================================================
+
+1. EQUIVALENCE PARTITIONING (EP)
+--------------------------------
+Definition:
+- Divide inputs into groups that behave similarly.
+
+Examples:
+- Positive values
+- Negative values
+- Zero values
+
+Purpose:
+- Reduce total number of test cases
+- Ensure representative coverage
+
+2. BOUNDARY VALUE ANALYSIS (BVA)
+--------------------------------
+Definition:
+- Test edge/boundary values
+
+Examples:
+- int.MaxValue
+- int.MinValue
+- Maximum allowed values
+- Minimum allowed values
+
+Purpose:
+- Detect overflow / underflow / edge-case bugs
+
+==============================================================
+GENERAL PROJECT SETUP REQUIREMENTS
+==============================================================
+
+STEP 1 - CREATE MAIN PROJECT
+----------------------------
+Inside Visual Studio:
+1. File > New > Project
+2. Select:
+   - Console App (.NET Core)
+   OR
+   - ASP.NET Core Web App
+3. Name project appropriately
+4. Create project
+
+STEP 2 - CREATE TEST PROJECT
+-----------------------------
+1. Right-click Solution
+2. Add > New Project
+3. Select:
+   xUnit Test Project (.NET Core)
+   OR
+   Unit Test Project (.NET Core)
+
+STEP 3 - ADD PROJECT REFERENCE
+-------------------------------
+1. Right-click Test Project
+2. Add > Reference
+3. Select main project
+4. Confirm reference
+
+==============================================================
+EXERCISE 1 - BASICMATH CLASS
+==============================================================
+
+OBJECTIVE
+---------
+Create a calculator-style class and write Unit Tests.
+
+==============================================================
+STEP 1 - CREATE CONSOLE PROJECT
+==============================================================
+
+Project name:
+- BasicMath
+
+Project type:
+- Console App (.NET Core)
+
+==============================================================
+STEP 2 - CREATE BASICMATHS CLASS
+==============================================================
+
+Class name:
+- BasicMaths.cs
+
+Required methods:
+-----------------
+1. Add(double num1, double num2)
+2. Subtract(double num1, double num2)
+3. Divide(double num1, double num2)
+4. Multiply(double num1, double num2)
+
+IMPORTANT DIVIDE REQUIREMENT
+----------------------------
+If num2 == 0:
+- MUST throw:
+  DivideByZeroException
+- Message:
+  "Division by zero is not allowed."
+
+==============================================================
+STEP 3 - CREATE UNIT TEST PROJECT
+==============================================================
+
+Test project name:
+- BasicMathTests
+
+Requirements:
+--------------
+1. Create Unit Test Project (.NET Core)
+2. Add project reference to BasicMath
+
+==============================================================
+STEP 4 - WRITE UNIT TESTS
+==============================================================
+
+Students must:
+- Use [DataTestMethod]
+- Use [DataRow]
+- Cover EP and BVA
+
+==============================================================
+REQUIRED TEST CASE TYPES
+==============================================================
+
+EP TEST CASES
+-------------
+Must include:
+- Positive numbers
+- Negative numbers
+- Zero
+
+BVA TEST CASES
+--------------
+Must include:
+- int.MaxValue
+- int.MinValue
+
+==============================================================
+EXAMPLE TEST REQUIREMENTS
+==============================================================
+
+Required Add test examples:
+---------------------------
+[DataRow(1, 1, 2)]
+[DataRow(-1, -1, -2)]
+[DataRow(0, 0, 0)]
+[DataRow(int.MaxValue, 1, ...)]
+[DataRow(int.MinValue, -1, ...)]
+
+IMPORTANT
+---------
+Students should create similar tests for:
+- Subtract
+- Multiply
+- Divide
+
+==============================================================
+XUNIT VERSION
+==============================================================
+
+Alternative framework:
+- xUnit
+
+Required attributes:
+- [Theory]
+- [InlineData]
+
+Students should understand:
+- Multiple test cases
+- Overflow / underflow scenarios
+- Arrange / Act / Assert pattern
+
+==============================================================
+STEP 5 - RUN TESTS
+==============================================================
+
+Requirements:
+-------------
+1. Open Test Explorer
+2. Click Run All
+3. Ensure all tests pass
+
+==============================================================
+EXERCISE 2 - MULTIPLE VALUES AND DATA SOURCE
+==============================================================
+
+OBJECTIVE
+---------
+Perform data-driven testing using CSV files.
+
+==============================================================
+IMPORTANT CONCEPT
+==============================================================
+
+Data sources may include:
+- CSV files
+- Excel files
+- Database servers
+
+This lab specifically requires:
+- CSV-based testing
+
+==============================================================
+REQUIRED CSV FILES
+==============================================================
+
+1. add_testdata.csv
+-------------------
+Columns:
+A,B,Expected
+
+Required data:
+1,2,3
+-1,-2,-3
+0,0,0
+2147483647,1,-2147483648
+
+==============================================================
+
+2. subtract_testdata.csv
+------------------------
+Columns:
+A,B,Expected
+
+Required data:
+5,3,2
+-5,-3,-2
+0,0,0
+-2147483648,1,-2147483649
+
+==============================================================
+
+3. multiply_testdata.csv
+------------------------
+Columns:
+A,B,Expected
+
+Required data:
+2,3,6
+-2,-3,6
+0,5,0
+2147483647,1,2147483647
+
+==============================================================
+
+4. divide_testdata.csv
+----------------------
+Columns:
+A,B,Expected
+
+Required data:
+6,3,2
+-6,-3,2
+0,1,0
+2147483647,1,2147483647
+
+==============================================================
+IMPLEMENTATION REQUIREMENTS
+==============================================================
+
+Create file:
+- CalculatorCsvTests.cs
+
+Required libraries:
+-------------------
+using CsvHelper;
+using Xunit;
+using System.IO;
+using System.Globalization;
+
+==============================================================
+REQUIRED FEATURES
+==============================================================
+
+1. GetTestData method
+---------------------
+Purpose:
+- Read CSV file
+- Return IEnumerable<object[]>
+
+2. Use CsvReader
+----------------
+Students must use:
+- CsvHelper
+- StreamReader
+
+3. Use [Theory]
+----------------
+4. Use [MemberData]
+-------------------
+Examples:
+[MemberData(nameof(GetTestData), parameters: "add_testdata.csv")]
+
+==============================================================
+REQUIRED TEST METHODS
+==============================================================
+
+Students must create CSV-based tests for:
+- Add
+- Subtract
+- Multiply
+- Divide
+
+==============================================================
+IMPORTANT STRUCTURE REQUIREMENT
+==============================================================
+
+Students must create:
+- TestData class
+
+Required properties:
+--------------------
+public int A
+public int B
+public double Expected
+
+==============================================================
+RUN TESTS
+==============================================================
+
+Requirements:
+-------------
+1. Open Test Explorer
+2. Run All tests
+3. Ensure all tests pass
+
+==============================================================
+EXERCISE 3 - BANK ACCOUNT
+==============================================================
+
+OBJECTIVE
+---------
+Create BankAccount class and perform Unit Testing using:
+- Inline test data
+- CSV test data
+
+==============================================================
+STEP 1 - CREATE CSV FILE
+==============================================================
+
+File name:
+- BankAccountTestData.csv
+
+Required columns:
+-----------------
+customerName, initialBalance, debitAmount, expectedBalance
+
+Required data:
+--------------
+Trung Pham,1000,200,800
+Ky Pham,500,100,400
+Thai Pham,300,50,250
+Ky Trung Pham,100,150,Insufficient funds
+
+==============================================================
+STEP 2 - CREATE MAIN PROJECT
+==============================================================
+
+Project name:
+- BankAccountApp
+
+==============================================================
+STEP 3 - CREATE BANKACCOUNT CLASS
+==============================================================
+
+Required properties:
+--------------------
+1. CustomerName
+2. Balance
+
+Required methods:
+-----------------
+1. Debit(decimal amount)
+2. Credit(decimal amount)
+3. Withdraw(decimal amount)
+
+==============================================================
+IMPORTANT BUSINESS LOGIC
+==============================================================
+
+DEBIT METHOD
+-------------
+If amount > Balance:
+- MUST throw:
+  InvalidOperationException
+- Message:
+  "Insufficient funds"
+
+Otherwise:
+- Deduct amount from balance
+
+CREDIT METHOD
+--------------
+- Add amount to balance
+
+WITHDRAW METHOD
+----------------
+- Call Debit(amount)
+
+==============================================================
+STEP 4 - CREATE TEST PROJECT
+==============================================================
+
+Project name:
+- BankAccountTests
+
+==============================================================
+REQUIRED TEST TYPES
+==============================================================
+
+Students must test:
+1. Debit
+2. Credit
+3. Withdraw
+
+==============================================================
+IMPORTANT TESTING REQUIREMENTS
+==============================================================
+
+Students must:
+- Use [Theory]
+- Use [InlineData]
+- Cover EP and BVA
+- Handle exception testing
+
+==============================================================
+REQUIRED TEST SCENARIOS
+==============================================================
+
+1. VALID DEBIT
+---------------
+Must verify:
+- Balance updates correctly
+
+2. INVALID DEBIT
+----------------
+Must verify:
+- Exception thrown when insufficient funds
+
+Required assertion:
+Assert.Throws<InvalidOperationException>()
+
+3. VALID CREDIT
+----------------
+Must verify:
+- Balance increases correctly
+
+4. VALID WITHDRAW
+------------------
+Must verify:
+- Balance decreases correctly
+
+==============================================================
+CSV TESTING REQUIREMENTS
+==============================================================
+
+Create:
+- BankAccountCsvTests.cs
+
+Students must:
+- Read CSV using CsvHelper
+- Use MemberData
+- Handle:
+  - Valid balances
+  - "Insufficient funds" scenario
+
+==============================================================
+IMPORTANT CSV TEST LOGIC
+==============================================================
+
+If expectedBalance == "Insufficient funds":
+- Must verify exception thrown
+
+Else:
+- Parse decimal value
+- Verify balance
+
+==============================================================
+IMPORTANT CLASS STRUCTURE
+==============================================================
+
+Students must create:
+- TestData class
+
+Required properties:
+--------------------
+public string CustomerName
+public decimal InitialBalance
+public decimal DebitAmount
+public string ExpectedBalance
+
+==============================================================
+PART 2 - AUTOMATION TESTING WITH SELENIUM
+==============================================================
+
+OBJECTIVE
+---------
+Students must learn:
+- Selenium WebDriver
+- Browser automation
+- UI automation testing
+- Automated login testing
+- Test reporting
+
+==============================================================
+IMPORTANT CONCEPTS
+==============================================================
+
+Why automation testing:
+-----------------------
+1. Efficiency
+2. Consistency
+3. Coverage
+4. Speed
+
+==============================================================
+IMPORTANT TOOLS
+==============================================================
+
+1. Selenium.WebDriver
+---------------------
+Purpose:
+- Automate browsers
+
+Supported browsers:
+- Chrome
+- Firefox
+- Edge
+
+==============================================================
+
+2. NUnit
+---------
+Purpose:
+- Write automation tests
+
+==============================================================
+
+3. NUnit3TestAdapter
+--------------------
+Purpose:
+- Run NUnit tests inside Visual Studio
+
+==============================================================
+
+4. Microsoft.NET.Test.Sdk
+--------------------------
+Purpose:
+- Test execution infrastructure
+
+==============================================================
+AUTOMATION TEST PROJECT SETUP
+==============================================================
+
+Students must:
+1. Create Class Library (.NET Core)
+2. Install NuGet packages:
+   - Selenium.WebDriver
+   - Selenium.WebDriver.ChromeDriver
+   - NUnit
+   - NUnit3TestAdapter
+   - Microsoft.NET.Test.Sdk
+   - CsvHelper (optional)
+
+==============================================================
+EXERCISE 4 - LOGIN AUTOMATION TEST
+==============================================================
+
+OBJECTIVE
+---------
+Automate login testing using Selenium.
+
+==============================================================
+STEP 1 - SET UP ENVIRONMENT
+==============================================================
+
+Required:
+---------
+- Visual Studio
+- .NET Core SDK
+- Selenium WebDriver
+- CsvHelper
+
+==============================================================
+STEP 2 - CREATE LOGIN PAGE
+==============================================================
+
+File:
+- login.html
+
+Required elements:
+------------------
+1. Username input
+   id="username"
+
+2. Password input
+   id="password"
+
+3. Login button
+   id="loginButton"
+
+==============================================================
+IMPORTANT NOTE
+==============================================================
+
+Alternative option:
+- Students may use:
+  PHP + MySQL login page
+
+If using PHP:
+--------------
+1. Run with XAMPP
+2. Copy browser URL
+3. Use URL in:
+   driver.Navigate().GoToUrl(...)
+
+==============================================================
+STEP 3 - CREATE CSV FILE
+==============================================================
+
+File:
+- LoginTestData.csv
+
+Required columns:
+-----------------
+username,password
+
+Required data:
+--------------
+user1,password1
+user2,password2
+user3,password3
+
+==============================================================
+STEP 4 - CREATE AUTOMATION PROJECT
+==============================================================
+
+Project name:
+- LoginAutomation
+
+Project type:
+- Class Library (.NET Core)
+
+==============================================================
+REQUIRED NUGET PACKAGES
+==============================================================
+
+Students must install:
+- Selenium.WebDriver
+- Selenium.WebDriver.ChromeDriver
+- CsvHelper
+
+==============================================================
+STEP 5 - WRITE AUTOMATED TEST
+==============================================================
+
+File:
+- LoginTests.cs
+
+==============================================================
+REQUIRED IMPLEMENTATION
+==============================================================
+
+Students must:
+1. Create GetTestData method
+2. Read CSV data
+3. Use Selenium WebDriver
+4. Open login page
+5. Fill username
+6. Fill password
+7. Click login button
+
+==============================================================
+IMPORTANT SELENIUM COMMANDS
+==============================================================
+
+Required commands:
+------------------
+driver.Navigate().GoToUrl(...)
+
+driver.FindElement(By.Id("username")).SendKeys(...)
+
+driver.FindElement(By.Id("password")).SendKeys(...)
+
+driver.FindElement(By.Id("loginButton")).Click()
+
+==============================================================
+IMPORTANT REQUIREMENT
+==============================================================
+
+Students should:
+- Add assertions if needed
+- Simulate login process
+
+==============================================================
+STEP 6 - RUN TESTS
+==============================================================
+
+Requirements:
+-------------
+1. Build solution
+2. Ensure no errors
+3. Run tests in Test Explorer
+
+==============================================================
+STEP 7 - CREATE TEST REPORT
+==============================================================
+
+Students must learn:
+- Allure reporting
+
+==============================================================
+ALLURE REQUIREMENTS
+==============================================================
+
+Required NuGet packages:
+------------------------
+1. Allure.Commons
+2. Allure.NUnit
+
+==============================================================
+ALLURE CONFIGURATION
+==============================================================
+
+Students should:
+- Configure app.config or appsettings.json
+- Configure allure-results folder
+
+==============================================================
+ALLURE ATTRIBUTES
+==============================================================
+
+Students should understand:
+- [AllureSuite]
+- [AllureSubSuite]
+- [AllureSeverity]
+- [AllureFeature]
+- [AllureStory]
+- [AllureTag]
+
+==============================================================
+GENERATE ALLURE REPORT
+==============================================================
+
+Workflow:
+---------
+1. Run tests
+2. Generate allure-results
+3. Install Allure CLI
+4. Open terminal
+5. Run:
+   allure serve
+
+Result:
+-------
+- Launch visual report in browser
+
+==============================================================
+FINAL REPORT SUBMISSION REQUIREMENTS
+==============================================================
+
+Students must submit:
+- Summary Report
+
+==============================================================
+REQUIRED REPORT STRUCTURE
+==============================================================
+
+1. INTRODUCTION
+---------------
+Must describe:
+- Purpose of exercises
+- Testing concepts learned
+
+==============================================================
+
+2. EXERCISES SECTION
+--------------------
+For each exercise:
+- Explain:
+  - What was done
+  - What was learned
+
+==============================================================
+
+3. SCREENSHOTS
+--------------
+VERY IMPORTANT REQUIREMENT:
+- Include screenshots for EVERY STEP
+
+Must include:
+- Visual Studio screenshots
+- GitHub screenshots
+- Output screenshots
+- F5 running screenshots
+
+IMPORTANT:
+- Steps must be indexed sequentially
+
+==============================================================
+
+4. CONCLUSION
+-------------
+Must summarize:
+- Learning experience
+- Challenges
+- Knowledge gained
+
+==============================================================
+FINAL SUBMISSION FILES
+==============================================================
+
+Students must submit EXACTLY 2 FILES.
+
+==============================================================
+
+FILE 1
+------
+Format:
+StudentID_StudentName.zip
+
+Must contain:
+- Windows Web Project
+- .sql file
+
+Applies to:
+- Class Activity
+- Homework
+
+==============================================================
+
+FILE 2
+------
+Format:
+StudentID_StudentName.pdf
+
+IMPORTANT REQUIREMENTS:
+-----------------------
+1. Must contain bookmarks
+2. Must include GitHub link in Appendix
+
+==============================================================
+VERY IMPORTANT IMPLEMENTATION NOTES
+==============================================================
+
+1. STUDENTS MUST USE .NET CORE
+
+2. TESTS MUST BE AUTOMATED
+
+3. CSV FILES ARE REQUIRED
+
+4. EP AND BVA MUST BE APPLIED
+
+5. SCREENSHOTS ARE MANDATORY
+
+6. TEST EXPLORER MUST BE USED
+
+7. SELENIUM MUST INTERACT WITH:
+   - Username field
+   - Password field
+   - Login button
+
+8. TEST REPORTING SHOULD BE UNDERSTOOD
+
+9. ALL TESTS SHOULD PASS
+
+10. PROJECT REFERENCES MUST BE CONFIGURED CORRECTLY
+
+==============================================================
+SUGGESTED CHECKLIST BEFORE SUBMISSION
+==============================================================
+
+[ ] Main project created
+[ ] Test project created
+[ ] Project references added
+[ ] BasicMaths class completed
+[ ] Unit tests written
+[ ] EP test cases included
+[ ] BVA test cases included
+[ ] CSV files created
+[ ] CSV tests implemented
+[ ] BankAccount class completed
+[ ] Exception handling implemented
+[ ] Selenium project created
+[ ] Login page created
+[ ] Selenium automation works
+[ ] Test Explorer used
+[ ] Screenshots captured
+[ ] Report completed
+[ ] GitHub link added
+[ ] PDF bookmarks added
+[ ] ZIP file created
+[ ] SQL file included
+
+==============================================================
+END OF SUMMARY
+==============================================================

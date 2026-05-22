@@ -1,0 +1,15 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 14
+    },
+    "auditLog": "d:\\CNPM\\Labs\\lab09\\logs\\.bb8da24b034473149255c26e997e31f73557c044-audit.json",
+    "files": [
+        {
+            "date": 1779364435581,
+            "name": "d:\\CNPM\\Labs\\lab09\\logs\\mcp-puppeteer-2026-05-21.log",
+            "hash": "a30ef9d3af3829115a5063213693a1e69e32e9c23159c800013d67bf0c28629e"
+        }
+    ],
+    "hashType": "sha256"
+}

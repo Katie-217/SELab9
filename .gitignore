@@ -1,0 +1,12 @@
+# Visual Studio
+.vs/
+bin/
+obj/
+
+# Allure
+allure-results/
+allure-report/
+
+# OS generated
+.DS_Store
+Thumbs.db
